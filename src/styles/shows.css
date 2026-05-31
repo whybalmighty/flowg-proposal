@@ -1,0 +1,134 @@
+.shows {
+  background: var(--bg-primary);
+  padding: var(--section-padding) 0;
+}
+
+.shows-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 40px;
+}
+
+/* ── Ticket card ───────────────────────────────────────────── */
+.show-ticket {
+  display: grid;
+  grid-template-columns: 110px 1px 1fr auto;
+  align-items: center;
+  gap: 40px;
+  padding: 36px 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  transition: background 0.2s;
+}
+
+.show-ticket:last-child {
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.show-ticket:hover {
+  background: rgba(255, 255, 255, 0.018);
+}
+
+/* Date block */
+.show-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.show-month {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.show-day {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.show-divider {
+  width: 1px;
+  height: 60px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* Event info */
+.show-name {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 36px);
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.show-venue {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 300;
+  margin-bottom: 4px;
+}
+
+.show-city {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Action */
+.show-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.show-status {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.show-action .btn-secondary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.shows-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-align: center;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Mobile ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .show-ticket {
+    grid-template-columns: 80px 1px 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+    padding: 28px 0;
+  }
+  .show-action {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .show-day { font-size: 44px; }
+}
